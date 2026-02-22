@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Services | QBA Estate Agency</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cinzel:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+
+:root {
+  --gold: #e6c36a;
+  --text-muted: #b8b8b8;
+  --card-bg: rgba(255,255,255,0.03);
+  --shadow: 0 8px 24px rgba(0,0,0,0.6);
+  --border-glow: rgba(230,195,106,0.6);
+}
+
+/* ============================================
+   BODY
+   ============================================ */
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  background: url('bg.sections.jpg') center/cover no-repeat;
+  background-attachment: fixed;
+}
+
+/* ============================================
+   PAGE TRANSITIONS
+   ============================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.page-transition.loaded {
+  opacity: 1;
+}
+
+/* ============================================
+   SECTION LINE DIVIDER
+   ============================================ */
+
+.section-line {
+  width: 360px;
+  max-width: 70%;
+  height: 2px;
+  margin: 18px auto 40px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+@media (max-width: 600px) {
+  .section-line {
+    max-width: 220px;
+  }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 80px;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 18px 20px;
+  }
+
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+nav a,
+.nav-links a {
+  margin: 0 16px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.burger {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: var(--gold);
+    cursor: pointer;
+    z-index: 1001;
+    position: relative;
+  }
+
+  .burger i {
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+
+  .burger.active i {
+    transform: rotate(90deg);
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(16px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    transform: translateY(-100%);
+    transition: transform 0.45s cubic-bezier(0.77, 0, 0.18, 1);
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    font-size: 20px;
+    letter-spacing: 1px;
+    font-family: 'Cinzel', serif;
+    margin: 0;
+  }
+
+  .nav-links .btn {
+    margin-top: 16px;
+    padding: 14px 34px;
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   BUTTON
+   ============================================ */
+
+.btn,
+.outro-btn {
+  border: 1px solid var(--gold);
+  padding: 10px 24px;
+  border-radius: 8px;
+  color: var(--gold);
+  background: transparent;
+  cursor: pointer;
+  transition: 0.4s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover,
+.outro-btn:hover {
+  background: rgba(230,195,106,0.12);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+              url('section-4.jpg') center/cover no-repeat;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 18px;
+  max-width: 600px;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+.hero .actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .hero h1 { font-size: 42px; }
+  .hero p  { font-size: 16px; }
+  .hero .actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero h1 { font-size: 38px; }
+}
+
+/* ============================================
+   PREMIUM TEXT
+   ============================================ */
+
+.premium-text {
+  text-align: center;
+  font-size: 26px;
+  max-width: 900px;
+  margin: 80px auto;
+  font-family: 'Cinzel', serif;
+  padding: 0 20px;
+}
+
+.premium-text::after {
+  content: '';
+  display: block;
+  width: 320px;
+  max-width: 80%;
+  height: 2px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+@media (max-width: 900px) {
+  .premium-text {
+    font-size: 22px;
+    margin: 80px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .premium-text {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 48px auto 64px;
+  }
+
+  .premium-text::after {
+    width: 200px;
+  }
+}
+
+/* ============================================
+   SERVICES OVERVIEW
+   ============================================ */
+
+.services-overview {
+  padding: 120px 80px;
+  text-align: center;
+}
+
+.services-overview h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.services-lead {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  color: #fff;
+}
+
+.services-text {
+  max-width: 850px;
+  margin: auto;
+}
+
+.services-text p {
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+.services-overview span {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .services-overview {
+    padding: 90px 20px;
+  }
+
+  .services-overview h2 {
+    font-size: 34px;
+  }
+
+  .services-lead {
+    font-size: 18px;
+  }
+
+  .services-text p {
+    font-size: 16px;
+    text-align: left;
+  }
+}
+
+/* ============================================
+   SERVICE ROWS
+   ============================================ */
+
+.service-row {
+  padding: 120px 80px;
+  text-align: center;
+}
+
+.service-row h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.service-intro {
+  max-width: 720px;
+  margin: 0 auto 60px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.service-flow {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.flow-item {
+  max-width: 280px;
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-glow);
+  border-radius: 18px;
+  padding: 40px 28px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flow-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(201,164,92,0.45);
+}
+
+.flow-item h3 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.flow-item p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .service-row {
+    padding: 90px 20px;
+  }
+
+  .service-row h2 {
+    font-size: 34px;
+  }
+
+  .service-intro {
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  .service-flow {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .flow-item {
+    max-width: 100%;
+    padding: 30px 22px;
+  }
+}
+
+/* ============================================
+   WHO WE WORK WITH
+   ============================================ */
+
+.who-work {
+  padding: 140px 80px;
+  text-align: center;
+}
+
+.who-work h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.work-intro {
+  max-width: 720px;
+  margin: 0 auto 80px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.work-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.work-step {
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-glow);
+  border-radius: 18px;
+  padding: 36px 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-step:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(201,164,92,0.45);
+}
+
+.step-number {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.work-step h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.work-step p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+  .work-flow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .who-work {
+    padding: 90px 20px;
+  }
+
+  .who-work h2     { font-size: 34px; }
+  .work-intro      { font-size: 16px; margin-bottom: 40px; }
+
+  .work-flow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .work-flow::before { display: none; }
+
+  .work-step   { min-height: auto; padding: 28px 18px; }
+  .step-number { font-size: 22px; }
+  .work-step h3 { font-size: 20px; }
+  .work-step p  { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  .work-flow {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* ============================================
+   MARKET COVERAGE
+   ============================================ */
+
+.market-coverage {
+  padding: 140px 80px;
+  text-align: center;
+}
+
+.market-coverage h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.coverage-intro {
+  max-width: 780px;
+  margin: 0 auto 80px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.coverage-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: start;
+  text-align: left;
+}
+
+.coverage-areas {
+  width: 100%;
+  min-width: 0;        /* prevents grid blowout */
+}
+
+.coverage-areas h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.coverage-areas ul {
+  list-style: none;
+  padding: 0;
+}
+
+.coverage-areas li {
+  margin-bottom: 18px;
+  font-size: 16px;
+  color: var(--text-muted);
+  position: relative;
+  padding-left: 24px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.coverage-areas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.coverage-note {
+  margin-top: 25px;
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 2.7;
+  border: none;
+  padding-left: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  min-width: 0;        /* prevents grid blowout */
+}
+
+.coverage-note::before {
+  content: '';
+  display: block;
+  width: 360px;
+  max-width: 70%;
+  height: 2px;
+  margin: 0 auto 24px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+@media (max-width: 900px) {
+  .market-coverage {
+    padding: 90px 20px;
+    overflow: hidden;
+  }
+
+  .market-coverage h2  { font-size: 34px; }
+  .coverage-intro      { font-size: 16px; margin-bottom: 40px; }
+
+  .coverage-content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .coverage-areas      { overflow: hidden; }
+  .coverage-areas h3   { font-size: 20px; }
+  .coverage-areas li   { font-size: 15px; }
+
+  .coverage-note {
+    line-height: 2;
+    font-size: 15px;
+  }
+}
+/* ============================================
+   CTA / OUTRO
+   ============================================ */
+
+.outro-cta {
+  padding: 140px 80px 120px;
+  text-align: center;
+}
+
+.outro-cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.outro-text {
+  max-width: 760px;
+  margin: 0 auto 22px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.outro-subtext {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 36px;
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 900px) {
+  .outro-cta {
+    padding: 90px 20px;
+  }
+
+  .outro-cta h2   { font-size: 32px; }
+  .outro-text     { font-size: 16px; }
+  .outro-subtext  { font-size: 14px; margin-bottom: 30px; }
+}
+
+/* ============================================
+   PROPERTY TYPES
+   ============================================ */
+
+.property-types h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+}
+
+@media (max-width: 900px) {
+  .property-types h2 { font-size: 34px; }
+}
+
+.logo {
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body class="page-transition">
+
+  <header>
+  <img class="logo" src="logo.png" onclick="window.location.href='index.html'"  alt="QBA Logo" style="height:90px; z-index:10;">
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="service.html">Services</a>
+    <a href="project.html">Projects</a>
+    <a href="contact.html">Contact</a>
+    <button class="btn" onclick="window.open('https://wa.me/message/UITTTNBCZMC3P1', '_blank')">Contact Now</button>
+  </nav>
+
+  <div class="burger" id="burger">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <h1>Real Estate Services That Deliver Results</h1>
+  <p>
+    We connect property owners, investors, and tenants through
+    strategic exposure, trusted networks, and focused market insight.
+  </p>
+</section>
+
+<!-- PREMIUM STRIP -->
+<div class="premium-text reveal">
+  Commission-driven. Results-focused. Built on relationships, not listings.
+</div>
+
+<section class="services-overview reveal">
+  <h2>Our Real Estate Services</h2>
+  <div class="section-line"></div>
+
+  <p class="services-lead">
+    We don’t just list properties — we create 
+    <span>strategic exposure</span>, connect serious 
+    <span>buyers and sellers</span>, and handle the entire 
+    process with <span>precision and discretion</span>.
+  </p>
+
+  <div class="services-text">
+    <p>
+      Whether you're looking to <span>sell quickly</span>, 
+      secure the right tenant, or find your ideal property, 
+      our approach combines market insight, direct outreach, 
+      and targeted marketing to ensure results.
+    </p>
+
+    <p>
+      From residential homes to investment opportunities, 
+      we position every property professionally to attract 
+      the right audience — maximizing value while minimizing 
+      your stress.
+    </p>
+  </div>
+</section>
+
+
+<section class="service-row reveal">
+
+  <h2>How We Deliver Results</h2>
+  <div class="section-line"></div>
+
+  <p class="service-intro">
+    We don’t just list properties — we position them strategically,
+    market aggressively, and connect you with serious buyers
+    through trusted real estate channels across Karachi.
+  </p>
+
+  <div class="service-flow">
+
+    <div class="flow-item">
+      <h3>Property Positioning</h3>
+      <p>
+        We analyse your property, highlight its strongest value points,
+        and craft the right market positioning.
+      </p>
+    </div>
+
+    <div class="flow-item">
+      <h3>Strategic Marketing</h3>
+      <p>
+        Paid ads, outreach, network circulation and buyer targeting —
+        exposure is never left to chance.
+      </p>
+    </div>
+
+    <div class="flow-item">
+      <h3>Buyer Connection</h3>
+      <p>
+        Qualified prospects only. No time-wasters,
+        no unnecessary noise — just real deals.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="who-work reveal">
+
+  <h2>How We Work With Clients</h2>
+  <div class="section-line"></div>
+
+  <p class="work-intro">
+    Real estate isn’t about listings — it’s about positioning,
+    exposure, trust, and closing power. Our approach keeps
+    everything simple while maximizing results.
+  </p>
+
+  <div class="work-flow">
+
+    <div class="work-step">
+      <span class="step-number">01</span>
+      <h3>Understanding</h3>
+      <p>
+        We evaluate market position, pricing psychology,
+        and buyer demand before taking action.
+      </p>
+    </div>
+
+    <div class="work-step">
+      <span class="step-number">02</span>
+      <h3>Market Positioning</h3>
+      <p>
+        Strategic presentation, targeting,
+        and exposure across serious buyer channels.
+      </p>
+    </div>
+
+    <div class="work-step">
+      <span class="step-number">03</span>
+      <h3>Active Outreach</h3>
+      <p>
+        Direct connections, network leverage,
+        and focused promotion — not passive waiting.
+      </p>
+    </div>
+
+    <div class="work-step">
+      <span class="step-number">04</span>
+      <h3>Closing Support</h3>
+      <p>
+        We coordinate communication and negotiations
+        so deals move smoothly toward completion.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="market-coverage reveal">
+
+  <h2>Market Coverage</h2>
+  <div class="section-line"></div>
+
+  <p class="coverage-intro">
+    Our primary focus is Karachi — a market driven by opportunity,
+    lifestyle positioning, and investment momentum. From emerging
+    residential zones to established premium districts, we connect
+    properties with the right buyers through strategic exposure
+    and direct network outreach.
+  </p>
+
+  <div class="coverage-content">
+
+    <div class="coverage-areas">
+      <h3>Key Focus Areas</h3>
+
+      <ul>
+        <li>DHA & Clifton — Premium residential and commercial demand</li>
+        <li>Bahria Town — High-growth investment communities</li>
+        <li>Gulshan / PECHS — Established residential hubs</li>
+        <li>Scheme 33 & Malir — Emerging development zones</li>
+        <li>North Nazimabad — Mature family residential areas</li>
+      </ul>
+    </div>
+
+    <div class="coverage-note">
+      <p>
+        While Karachi is our current core market, expansion into
+        other major cities is part of our long-term vision. As our
+        network grows, so does our geographic reach — ensuring
+        broader exposure and stronger deal opportunities.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="outro-cta reveal">
+  <h2>Let’s Make Your Property Visible</h2>
+  <p class="outro-text">
+    Share the details. We handle the exposure.
+  </p>
+  <a href="qba-form.html" class="outro-btn">Request a Private Consultation</a>
+</section>
+
+<!-- Footer -->
+<footer class="reveal" style="text-align:center; padding:60px 24px 40px;">
+  <img src="logo.png" alt="QBA" style="height:110px; margin-bottom:-20px;">
+  <p style="font-family:'Playfair Display',serif; color:var(--text-muted); margin-bottom:20px;">Premium Real Estate Advisory</p>
+
+  <div style="display:flex; justify-content:center; gap:22px; margin-bottom:18px;">
+    <a href="https://www.instagram.com/qba_estateagency?igsh=MW92NHlodGcwbTYxZw==" target="Instagram"><i class="fa-brands fa-instagram" style="font-size:18px; color:var(--gold);"></i></a>
+    <a href="https://www.tiktok.com/@qba_estateagency?_r=1&_t=ZS-93kkf9cEAmy" target="TikTok"><i class="fa-brands fa-tiktok" style="font-size:18px; color:var(--gold);"></i></a>
+    <a href="https://www.facebook.com/share/17SjXkcj4B/" target="facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" style="font-size:18px; color:var(--gold);"></i></a>
+  </div>
+
+  <p style="font-size:13px; color:#999; display:flex; gap:18px; justify-content:center; align-items:center; flex-wrap:wrap;">
+    <span><i class="fa-solid fa-phone" style="color:var(--gold); margin-right:6px;"></i>+92 325 2165748</span>
+    <span><i class="fa-solid fa-envelope" style="color:var(--gold); margin-right:6px;"></i>hello@qbaestateagency.com</span>
+    <span><i class="fa-solid fa-location-dot" style="color:var(--gold); margin-right:6px;"></i>Nishtar Road, Garden East, Karachi</span>
+  </p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll(".reveal");
+
+  const revealOnScroll = () => {
+    const windowHeight = window.innerHeight;
+    reveals.forEach(el => {
+      const elementTop = el.getBoundingClientRect().top;
+      if (elementTop < windowHeight - 80) {
+        el.classList.add("active");
+      }
+    });
+  };
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("loaded");
+
+    document.querySelectorAll("a").forEach(link => {
+      if (link.hostname === window.location.hostname && link.getAttribute("href")) {
+        link.addEventListener("click", e => {
+          const href = link.getAttribute("href");
+          if (href.startsWith("#") || href === "") return;
+
+          e.preventDefault();
+          document.body.classList.remove("loaded");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 450);
+        });
+      }
+    });
+  });
+</script>
+
+<script>
+  const burger = document.getElementById("burger");
+const navLinks = document.getElementById("navLinks");
+
+burger.addEventListener("click", () => {
+  burger.classList.toggle("active");
+  navLinks.classList.toggle("active");
+});
+
+</script>
+
+</body>
+</html>

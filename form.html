@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form-page</title>
+</head>
+
+<style>
+
+html {
+  scroll-behavior: smooth;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.page-transition.loaded {
+  opacity: 1;
+}
+
+:root {
+  --gold: #e6c36a;
+  --text-muted: #b8b8b8;
+  --card-bg: rgba(255,255,255,0.03);
+  --shadow: 0 8px 24px rgba(0,0,0,0.6);
+  --border-glow: rgba(230,195,106,0.6);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  background: url('bg.sections.jpg') center/cover no-repeat;
+  background-attachment: fixed;
+}
+
+.contact-form-section {
+  padding: 120px 20px;
+  max-width: 680px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-form-section h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.form-subtext {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Input and Textarea ONLY */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid rgba(230, 195, 106, 0.5);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #aaa;
+}
+
+/* Regular Select Dropdowns - Transparent like inputs */
+.form-group select {
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid rgba(230, 195, 106, 0.5);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23e6c36a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.form-group select:focus {
+  border-color: var(--gold);
+}
+
+.form-group select option {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 12px;
+}
+
+.form-group select option[hidden] {
+  color: #aaa;
+}
+
+.form-group select option:hover {
+  background: rgba(230, 195, 106, 0.15);
+}
+
+/* Searchable Dropdown */
+.search-dropdown {
+  position: relative;
+}
+
+.search-dropdown input {
+  background: transparent !important;
+  cursor: pointer;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(230, 195, 106, 0.5);
+  border-radius: 8px;
+  margin-top: 4px;
+  display: none;
+  z-index: 100;
+}
+.dropdown-list.active {
+  display: block;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: rgba(230, 195, 106, 0.15);
+}
+
+.dropdown-item.hidden {
+  display: none;
+}
+
+.dropdown-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dropdown-list::-webkit-scrollbar-thumb {
+  background: rgba(230, 195, 106, 0.3);
+  border-radius: 3px;
+}
+
+.dropdown-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 195, 106, 0.5);
+}
+
+/* Submit Button */
+button[type="submit"] {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+button[type="submit"].active {
+  cursor: pointer;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+button[type="submit"].active:hover {
+  background: rgba(230,195,106,0.12);
+}
+
+.search-dropdown input[readonly] {
+  cursor: pointer;
+  caret-color: transparent;
+}
+
+/* Section Line */
+.section-line {
+  width: 360px;
+  height: 2px;
+  margin: 18px auto 36px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .contact-form-section h2 {
+    font-size: 30px;
+  }
+  
+  .section-line {
+    max-width: 220px;
+  }
+}
+
+</style>
+
+<body class="page-transition">
+   <section class="contact-form-section">
+  <h2>Let’s Talk Real Estate</h2>
+  <div class="section-line"></div>
+
+  <form
+    action="https://formsubmit.co/hello@qbaestateagency.com" method="POST" id="contactForm"
+  >
+<input type="hidden" name="_next" value="https://qbaestateagency.com/thank-you.html">
+<input type="hidden" name="_subject" value="New Real Estate Inquiry">
+<input type="hidden" name="_captcha" value="false">
+    <!-- REQUIRED FOR FORMSUBMIT -->
+
+    <input type="hidden" name="_subject" value="New Real Estate Inquiry">
+
+    <div class="form-group">
+      <input type="text" name="name" placeholder="Full Name" required>
+    </div>
+
+    <div class="form-group">
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+    </div>
+
+    <div class="form-group">
+      <input type="email" name="email" placeholder="Email Address" required>
+    </div>
+    
+<div class="form-group search-dropdown">
+  <input 
+    type="text" 
+    id="locationSearch" 
+    placeholder="Search or select location" 
+    autocomplete="off"
+    required
+  >
+  <input type="hidden" name="location" id="locationValue" required>
+  
+  <div class="dropdown-list" id="locationList">
+    <div class="dropdown-item" data-value="Saddar">Saddar</div>
+    <div class="dropdown-item" data-value="Civil Lines">Civil Lines</div>
+    <div class="dropdown-item" data-value="Cantt">Cantt</div>
+    <div class="dropdown-item" data-value="Clifton">Clifton</div>
+    <div class="dropdown-item" data-value="DHA">DHA</div>
+    <div class="dropdown-item" data-value="Khayaban-e-Ittehad">Khayaban-e-Ittehad</div>
+    <div class="dropdown-item" data-value="Boat Basin">Boat Basin</div>
+    <div class="dropdown-item" data-value="Do Talwar">Do Talwar</div>
+    <div class="dropdown-item" data-value="Sea View">Sea View</div>
+    <div class="dropdown-item" data-value="PIDC">PIDC</div>
+    <div class="dropdown-item" data-value="Tariq Road">Tariq Road</div>
+    <div class="dropdown-item" data-value="Bahadurabad">Bahadurabad</div>
+    <div class="dropdown-item" data-value="PECHS">PECHS</div>
+    <div class="dropdown-item" data-value="Lyari">Lyari</div>
+    <div class="dropdown-item" data-value="SMCHS">SMCHS</div>
+    <div class="dropdown-item" data-value="Jamshed Town">Jamshed Town</div>
+    <div class="dropdown-item" data-value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</div>
+    <div class="dropdown-item" data-value="Gulistan-e-Johar">Gulistan-e-Johar</div>
+    <div class="dropdown-item" data-value="Johar Mor">Johar Mor</div>
+    <div class="dropdown-item" data-value="NIPA">NIPA</div>
+    <div class="dropdown-item" data-value="Hasan Square">Hasan Square</div>
+    <div class="dropdown-item" data-value="Dalmia">Dalmia</div>
+    <div class="dropdown-item" data-value="University Road">University Road</div>
+    <div class="dropdown-item" data-value="Maskan">Maskan</div>
+    <div class="dropdown-item" data-value="Safoora Chowrangi">Safoora Chowrangi</div>
+    <div class="dropdown-item" data-value="Scheme 33">Scheme 33</div>
+    <div class="dropdown-item" data-value="North Nazimabad">North Nazimabad</div>
+    <div class="dropdown-item" data-value="Nazimabad">Nazimabad</div>
+    <div class="dropdown-item" data-value="Liaquatabad">Liaquatabad</div>
+    <div class="dropdown-item" data-value="Federal B Area">Federal B Area</div>
+    <div class="dropdown-item" data-value="Gulberg">Gulberg</div>
+    <div class="dropdown-item" data-value="Water Pump">Water Pump</div>
+    <div class="dropdown-item" data-value="Ayesha Manzil">Ayesha Manzil</div>
+    <div class="dropdown-item" data-value="Shadman Town">Shadman Town</div>
+    <div class="dropdown-item" data-value="Buffer Zone">Buffer Zone</div>
+    <div class="dropdown-item" data-value="Hyderi">Hyderi</div>
+    <div class="dropdown-item" data-value="Sakhi Hasan">Sakhi Hasan</div>
+    <div class="dropdown-item" data-value="Orangi Town">Orangi Town</div>
+    <div class="dropdown-item" data-value="Manghopir">Manghopir</div>
+    <div class="dropdown-item" data-value="Mominabad">Mominabad</div>
+    <div class="dropdown-item" data-value="Banaras">Banaras</div>
+    <div class="dropdown-item" data-value="SITE Area">SITE Area</div>
+    <div class="dropdown-item" data-value="Metroville">Metroville</div>
+    <div class="dropdown-item" data-value="Baldia Town">Baldia Town</div>
+    <div class="dropdown-item" data-value="Ittehad Town">Ittehad Town</div>
+    <div class="dropdown-item" data-value="Hawkesbay">Hawkesbay</div>
+    <div class="dropdown-item" data-value="Mauripur">Mauripur</div>
+    <div class="dropdown-item" data-value="Gulzar-e-Hijri">Gulzar-e-Hijri</div>
+    <div class="dropdown-item" data-value="Abul Hasan Isphahani Road">Abul Hasan Isphahani Road</div>
+    <div class="dropdown-item" data-value="Kamran Chowrangi">Kamran Chowrangi</div>
+    <div class="dropdown-item" data-value="Jauhar Block 1">Jauhar Block 1</div>
+    <div class="dropdown-item" data-value="Jauhar Block 2">Jauhar Block 2</div>
+    <div class="dropdown-item" data-value="Jauhar Block 3">Jauhar Block 3</div>
+    <div class="dropdown-item" data-value="Jauhar Block 4">Jauhar Block 4</div>
+    <div class="dropdown-item" data-value="Jauhar Block 5">Jauhar Block 5</div>
+    <div class="dropdown-item" data-value="Jauhar Block 6">Jauhar Block 6</div>
+    <div class="dropdown-item" data-value="Jauhar Block 7">Jauhar Block 7</div>
+    <div class="dropdown-item" data-value="Jauhar Block 8">Jauhar Block 8</div>
+    <div class="dropdown-item" data-value="Jauhar Block 9">Jauhar Block 9</div>
+    <div class="dropdown-item" data-value="Jauhar Block 10">Jauhar Block 10</div>
+    <div class="dropdown-item" data-value="Jauhar Block 11">Jauhar Block 11</div>
+    <div class="dropdown-item" data-value="Jauhar Block 12">Jauhar Block 12</div>
+    <div class="dropdown-item" data-value="Jauhar Block 13">Jauhar Block 13</div>
+    <div class="dropdown-item" data-value="Jauhar Block 14">Jauhar Block 14</div>
+    <div class="dropdown-item" data-value="Jauhar Block 15">Jauhar Block 15</div>
+    <div class="dropdown-item" data-value="Jauhar Block 16">Jauhar Block 16</div>
+    <div class="dropdown-item" data-value="Jauhar Block 17">Jauhar Block 17</div>
+    <div class="dropdown-item" data-value="Jauhar Block 18">Jauhar Block 18</div>
+    <div class="dropdown-item" data-value="Malir">Malir</div>
+    <div class="dropdown-item" data-value="Malir Cantt">Malir Cantt</div>
+    <div class="dropdown-item" data-value="Model Colony">Model Colony</div>
+    <div class="dropdown-item" data-value="Shah Faisal Colony">Shah Faisal Colony</div>
+    <div class="dropdown-item" data-value="Drigh Road">Drigh Road</div>
+    <div class="dropdown-item" data-value="Airport">Airport</div>
+    <div class="dropdown-item" data-value="Jinnah Avenue">Jinnah Avenue</div>
+    <div class="dropdown-item" data-value="Falcon Complex">Falcon Complex</div>
+    <div class="dropdown-item" data-value="Gulshan-e-Iqbal Extension">Gulshan-e-Iqbal Extension</div>
+  </div>
+</div>
+
+<!-- Budget -->
+<div class="form-group search-dropdown">
+  <input 
+    type="text" 
+    id="budgetSearch" 
+    placeholder="Estimated Budget (PKR)" 
+    autocomplete="off"
+    required
+    readonly
+  >
+  <input type="hidden" name="budget" id="budgetValue" required>
+  
+  <div class="dropdown-list" id="budgetList">
+    <div class="dropdown-item" data-value="Under 1M - 3M">Under 1M - 3M</div>
+    <div class="dropdown-item" data-value="5M to 10M">5M to 10M</div>
+    <div class="dropdown-item" data-value="10M – 20M">10M – 20M</div>
+    <div class="dropdown-item" data-value="20M – 50M">20M – 50M</div>
+    <div class="dropdown-item" data-value="50M+">50M+</div>
+  </div>
+</div>
+
+<!-- Inquiry Type -->
+<div class="form-group search-dropdown">
+  <input 
+    type="text" 
+    id="inquirySearch" 
+    placeholder="Inquiry Type" 
+    autocomplete="off"
+    required
+    readonly
+  >
+  <input type="hidden" name="inquiry_type" id="inquiryValue" required>
+  
+  <div class="dropdown-list" id="inquiryList">
+    <div class="dropdown-item" data-value="Buy Property">Buy Property</div>
+    <div class="dropdown-item" data-value="Sell Property">Sell Property</div>
+    <div class="dropdown-item" data-value="Rent / Lease">Rent / Lease</div>
+    <div class="dropdown-item" data-value="Investment Advisory">Investment Advisory</div>
+  </div>
+</div>
+
+<!-- Timeline -->
+<div class="form-group search-dropdown">
+  <input 
+    type="text" 
+    id="timelineSearch" 
+    placeholder="Purchase Timeline" 
+    autocomplete="off"
+    required
+    readonly
+  >
+  <input type="hidden" name="timeline" id="timelineValue" required>
+  
+  <div class="dropdown-list" id="timelineList">
+    <div class="dropdown-item" data-value="Immediately">Immediately</div>
+    <div class="dropdown-item" data-value="Within 1 Month">Within 1 Month</div>
+    <div class="dropdown-item" data-value="1 – 3 Months">1 – 3 Months</div>
+    <div class="dropdown-item" data-value="3 – 6 Months">3 – 6 Months</div>
+    <div class="dropdown-item" data-value="6 – 12 Months">6 – 12 Months</div>
+    <div class="dropdown-item" data-value="Just Exploring">Just Exploring</div>
+  </div>
+</div>
+
+    <div class="form-group">
+      <textarea
+        name="message"
+        placeholder="Tell us what you're looking for"
+        rows="4"
+        required
+      ></textarea>
+    </div>
+
+    <button type="submit" id="submitBtn" disabled>
+      Submit Request
+    </button>
+
+  </form>
+</section>
+
+
+<!-- Footer -->
+<footer class="reveal" style="text-align:center; padding:60px 24px 40px;">
+  <img src="logo.png" alt="QBA" style="height:110px; margin-bottom:-20px;">
+  <p style="font-family:'Playfair Display',serif; color:var(--text-muted); margin-bottom:20px;">Premium Real Estate Advisory</p>
+
+  <div style="display:flex; justify-content:center; gap:22px; margin-bottom:18px;">
+    <a href="https://www.instagram.com/qba_estateagency?igsh=MW92NHlodGcwbTYxZw==" target="Instagram"><i class="fa-brands fa-instagram" style="font-size:18px; color:var(--gold);"></i></a>
+    <a href="https://www.tiktok.com/@qba_estateagency?_r=1&_t=ZS-93kkf9cEAmy" target="TikTok"><i class="fa-brands fa-tiktok" style="font-size:18px; color:var(--gold);"></i></a>
+    <a href="https://www.facebook.com/share/17SjXkcj4B/" target="facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" style="font-size:18px; color:var(--gold);"></i></a>
+  </div>
+
+  <p style="font-size:13px; color:#999; display:flex; gap:18px; justify-content:center; align-items:center; flex-wrap:wrap;">
+    <span><i class="fa-solid fa-phone" style="color:var(--gold); margin-right:6px;"></i>+92 325 2165748</span>
+    <span><i class="fa-solid fa-envelope" style="color:var(--gold); margin-right:6px;"></i>hello@qbaestateagency.com</span>
+    <span><i class="fa-solid fa-location-dot" style="color:var(--gold); margin-right:6px;"></i>Nishtar Road, Garden East, Karachi</span>
+  </p>
+</footer>
+
+
+<script>
+  const form = document.getElementById("contactForm");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const checkForm = () => {
+    const allFilled = [...form.elements].every(el =>
+      el.tagName === "BUTTON" ||
+      el.type === "hidden" ||
+      el.value.trim() !== ""
+    );
+
+    submitBtn.disabled = !allFilled;
+    submitBtn.classList.toggle("active", allFilled);
+  };
+
+  form.addEventListener("input", checkForm);
+</script>
+
+
+<script>
+  const reveals = document.querySelectorAll(".reveal");
+
+  const revealOnScroll = () => {
+    const windowHeight = window.innerHeight;
+    reveals.forEach(el => {
+      const elementTop = el.getBoundingClientRect().top;
+      if (elementTop < windowHeight - 80) {
+        el.classList.add("active");
+      }
+    });
+  };
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("loaded");
+
+    document.querySelectorAll("a").forEach(link => {
+      if (link.hostname === window.location.hostname && link.getAttribute("href")) {
+        link.addEventListener("click", e => {
+          const href = link.getAttribute("href");
+          if (href.startsWith("#") || href === "") return;
+
+          e.preventDefault();
+          document.body.classList.remove("loaded");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 450);
+        });
+      }
+    });
+  });
+</script>
+
+<script>
+// Location dropdown with search
+const searchInput = document.getElementById('locationSearch');
+const hiddenInput = document.getElementById('locationValue');
+const dropdownList = document.getElementById('locationList');
+const dropdownItems = document.querySelectorAll('#locationList .dropdown-item');
+
+searchInput.addEventListener('focus', () => {
+  // Close all other dropdowns first
+  document.querySelectorAll('.dropdown-list').forEach(list => {
+    if (list !== dropdownList) list.classList.remove('active');
+  });
+  dropdownList.classList.add('active');
+});
+
+searchInput.addEventListener('input', (e) => {
+  const searchText = e.target.value.toLowerCase();
+  dropdownItems.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    if (text.includes(searchText)) {
+      item.classList.remove('hidden');
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+  dropdownList.classList.add('active');
+});
+
+dropdownItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const value = item.getAttribute('data-value');
+    searchInput.value = value;
+    hiddenInput.value = value;
+    dropdownList.classList.remove('active');
+  });
+});
+
+// Helper function - click-only dropdowns
+function setupClickDropdown(searchId, valueId, listId) {
+  const searchInput = document.getElementById(searchId);
+  const hiddenInput = document.getElementById(valueId);
+  const dropdownList = document.getElementById(listId);
+  const dropdownItems = dropdownList.querySelectorAll('.dropdown-item');
+
+  searchInput.addEventListener('click', (e) => {
+    e.stopPropagation();
+    // Close all other dropdowns first
+    document.querySelectorAll('.dropdown-list').forEach(list => {
+      if (list !== dropdownList) list.classList.remove('active');
+    });
+    // Toggle this one
+    dropdownList.classList.toggle('active');
+  });
+
+  dropdownItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const value = item.getAttribute('data-value');
+      searchInput.value = value;
+      hiddenInput.value = value;
+      dropdownList.classList.remove('active');
+    });
+  });
+}
+
+// Setup all click-only dropdowns
+setupClickDropdown('budgetSearch', 'budgetValue', 'budgetList');
+setupClickDropdown('inquirySearch', 'inquiryValue', 'inquiryList');
+setupClickDropdown('timelineSearch', 'timelineValue', 'timelineList');
+
+// Close all dropdowns when clicking outside
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-dropdown')) {
+    document.querySelectorAll('.dropdown-list').forEach(list => {
+      list.classList.remove('active');
+    });
+  }
+});
+</script>
+
+
+</body>
+</html>

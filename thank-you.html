@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Received | QBA</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+
+  <style>
+
+    html {
+  scroll-behavior: smooth;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.page-transition.loaded {
+  opacity: 1;
+}
+
+
+    :root {
+      --gold: #e6c36a;
+      --text-muted: #b8b8b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: url('bg.sections.jpg') center/cover no-repeat fixed;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thankyou-wrapper {
+      text-align: center;
+      padding: 40px 24px;
+      max-width: 600px;
+    }
+
+    .check-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+    }
+
+    .check-icon i {
+      font-size: 46px;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto 26px;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .response-time {
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: #aaa;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 34px;
+      padding: 12px 30px;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      color: var(--gold);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .back-home:hover {
+      background: rgba(230,195,106,0.12);
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 15.5px;
+      }
+
+      .check-icon {
+        width: 90px;
+        height: 90px;
+      }
+
+      .check-icon i {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body class="page-transition">
+
+  <div class="thankyou-wrapper">
+    <div class="check-icon">
+      <i class="fa-solid fa-check"></i>
+    </div>
+
+    <h1>Request Received</h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Thank you for reaching out to QBA.  
+      Our advisory team is reviewing your request and will contact you shortly.
+    </p>
+
+    <div class="response-time">
+      Typical response time: within 24 hours
+    </div>
+
+    <a href="index.html" class="back-home">Return to Home</a>
+  </div>
+
+  <script>
+  const reveals = document.querySelectorAll(".reveal");
+
+  const revealOnScroll = () => {
+    const windowHeight = window.innerHeight;
+    reveals.forEach(el => {
+      const elementTop = el.getBoundingClientRect().top;
+      if (elementTop < windowHeight - 80) {
+        el.classList.add("active");
+      }
+    });
+  };
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("loaded");
+
+    document.querySelectorAll("a").forEach(link => {
+      if (link.hostname === window.location.hostname && link.getAttribute("href")) {
+        link.addEventListener("click", e => {
+          const href = link.getAttribute("href");
+          if (href.startsWith("#") || href === "") return;
+
+          e.preventDefault();
+          document.body.classList.remove("loaded");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 450);
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
